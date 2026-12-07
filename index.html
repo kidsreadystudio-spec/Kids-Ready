@@ -1778,12 +1778,12 @@ mark();})();</script>
 
   /* ── PRODUCTS catalogue ── */
   var PRODUCTS = {
-    1:{id:1,name:'\u6ce8\u97f3\u806f\u60f3\u5716\u5361',price:130,half:99,icon:'\ud83d\udcd6'},
-    2:{id:2,name:'\u6ce8\u97f3\u731c\u8b0e\u684c\u904a\u5716\u5361',price:130,half:99,icon:'\ud83c\udccf'},
-    3:{id:3,name:'\u602a\u7378\u904a\u6232\u5957\u7d44',price:99,half:79,icon:'\ud83d\udc7e'},
-    4:{id:4,name:'\u624b\u5957\u684c\u904a\u6559\u6848',price:119,half:89,icon:'\ud83e\udde4'},
-    5:{id:5,name:'小小點心師 餅乾桌遊',price:119,half:89,icon:'🍪'},
-    6:{id:6,name:'注音學習單',price:89,half:69,icon:'📝'},
+    1:{id:1,name:'\u6ce8\u97f3\u806f\u60f3\u5716\u5361',price:120,half:60,icon:'\ud83d\udcd6'},
+    2:{id:2,name:'\u6ce8\u97f3\u731c\u8b0e\u684c\u904a\u5716\u5361',price:120,half:60,icon:'\ud83c\udccf'},
+    3:{id:3,name:'\u602a\u7378\u904a\u6232\u5957\u7d44',price:120,half:60,icon:'\ud83d\udc7e'},
+    4:{id:4,name:'\u624b\u5957\u684c\u904a\u6559\u6848',price:120,half:60,icon:'\ud83e\udde4'},
+    5:{id:5,name:'小小點心師 餅乾桌遊',price:120,half:60,icon:'🍪'},
+    6:{id:6,name:'注音學習單',price:120,half:60,icon:'📝'},
     7:{id:7,name:'Kids Ready 超市',price:120,half:60,icon:'🛒'},
     8:{id:8,name:'超級比一比',price:120,half:60,icon:'⚖️'},
     9:{id:9,name:'節慶配對圖卡',price:120,half:60,icon:'🎎'}
@@ -1805,8 +1805,8 @@ mark();})();</script>
     saveCart();
     refreshCart();
     // 打開購物車
-    var panel = document.getElementById('cartPanel');
-    if (panel) panel.style.display = 'flex';
+    var panel = document.getElementById('cartDrawer');
+    if (panel) { panel.style.display = 'flex'; panel.style.flexDirection = 'column'; }
     showMsg('🎉 注音全套已加入！NT$150');
   }
 
