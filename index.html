@@ -1791,6 +1791,7 @@ mark();})();</script>
 
   /* ── 4. Cart — localStorage ── */
   var cart = [];
+  window.addZhuyinBundle = addZhuyinBundle;
   function addZhuyinBundle() {
     // 先清除購物車中的注音三件（避免重複）
     cart = cart.filter(function(x){ return x.id !== 1 && x.id !== 2 && x.id !== 6; });
