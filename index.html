@@ -450,6 +450,12 @@ addEventListener('keydown',function(e){if((e.ctrlKey||e.metaKey)&&/^[=+\-0]$/.te
   }
 
   /* GROUP BUY */
+  .ub-status{background:linear-gradient(90deg,#f6a640,#e8743a);color:#fff;text-align:center;font-weight:700;padding:.55rem;border-radius:999px;margin:0 1.4rem 1rem;letter-spacing:1px}
+  .ub-title{font-size:1.45rem;font-weight:900;text-align:center;margin:.2rem 0 .2rem;color:var(--dark)}
+  .ub-sub{text-align:center;color:var(--gray);font-size:.9rem;margin-bottom:1rem}
+  .ub-poster{display:block;border-radius:18px;overflow:hidden;box-shadow:0 4px 16px rgba(0,0,0,.1);margin-bottom:1rem}
+  .ub-poster img{display:block;width:100%;height:auto}
+  .ub-list{margin:0 0 1.2rem;padding-left:1.2rem;font-size:.92rem;line-height:1.8;color:var(--dark)}
   .groupbuy {
     background: var(--white);
     padding: 0 0 3rem;
@@ -1494,7 +1500,24 @@ addEventListener('keydown',function(e){if((e.ctrlKey||e.metaKey)&&/^[=+\-0]$/.te
 
 
 <!-- GROUP BUY -->
-<section class="groupbuy">
+<section class="groupbuy" id="groupbuy">
+  <div class="ub-status">🧩 限時團購・開團進行中</div>
+  <div class="gb-inner">
+    <h2 class="ub-title">USL 連接方塊積木套組</h2>
+    <p class="ub-sub">職能治療師親選・附仿做圖卡電子檔</p>
+    <a href="groupbuy.html" class="ub-poster"><img src="groupbuy-poster.jpg" alt="USL 連接方塊積木套組團購海報" loading="lazy"></a>
+    <ul class="ub-list">
+      <li>2 公分連接方塊 100 顆（10 色）</li>
+      <li>底板 1 片：數字底版（灰）或乘法底版（藍）二選一</li>
+      <li>三角形 10 個・1/4 圓 10 個（紅黃藍綠白）</li>
+      <li>仿做圖卡電子檔・超商取貨，兩套免運</li>
+    </ul>
+    <div class="gb-closed-actions">
+      <a href="groupbuy.html" class="btn-gb-line">🛒 我要團購（看價格、填訂單）</a>
+      <a href="https://lin.ee/wVG9TBA" target="_blank" rel="noopener noreferrer" class="btn-gb-free">💬 LINE 詢問蘇蘇老師</a>
+    </div>
+  </div>
+  <div class="gb-old" style="display:none">
   <div class="gb-status-bar" style="background:#F0F0F0;color:#999;">🔔 本波已結團</div>
 
   <div class="gb-inner">
@@ -1578,6 +1601,7 @@ addEventListener('keydown',function(e){if((e.ctrlKey||e.metaKey)&&/^[=+\-0]$/.te
       </div>
     </div>
   </div>
+</div>
 </section>
 
 <!-- SUMI GAME -->
@@ -2693,7 +2717,7 @@ mark();})();</script>
 </script>
 
 <script>if('serviceWorker' in navigator){addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))}</script>
-<script id="gm-hash-jump">(function(){function go(){var t=location.hash&&document.getElementById(location.hash.slice(1));if(t&&/^#(games|sumi-game)$/.test(location.hash)){t.scrollIntoView({behavior:"auto",block:"start"})}}
+<script id="gm-hash-jump">(function(){function go(){var t=location.hash&&document.getElementById(location.hash.slice(1));if(t&&/^#(games|sumi-game|groupbuy)$/.test(location.hash)){t.scrollIntoView({behavior:"auto",block:"start"})}}
 window.addEventListener("load",function(){go();setTimeout(go,400);setTimeout(go,1200)});window.addEventListener("hashchange",go)})();</script>
 </body>
 </html>
