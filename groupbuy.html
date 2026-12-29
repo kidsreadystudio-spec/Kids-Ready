@@ -40,22 +40,22 @@ footer{text-align:center;font-size:14px;opacity:.7;padding-bottom:30px}
 <div class="row"><span>直角等邊三角形 10 個<small>NT$75</small></span><span class="qty"><button data-k="tri" data-d="-1">−</button><b id="q_tri">0</b><button data-k="tri" data-d="1">＋</button></span></div>
 <div class="row"><span>1/4 圓 10 個<small>NT$75</small></span><span class="qty"><button data-k="qc" data-d="-1">−</button><b id="q_qc">0</b><button data-k="qc" data-d="1">＋</button></span></div>
 <div class="total"><span>合計</span><b id="total">NT$0</b></div>
-<p class="note" id="shipnote">滿 2 套免運；未滿 2 套的運費由蘇蘇老師在 LINE 回覆確認。</p>
+<p class="note" id="shipnote">超商運費 NT$60；滿 2 套免運。</p>
 </section>
 <section><span class="tag">超商取貨・LINE 訂購</span><h2>📝 訂購資料</h2>
 <label>姓名<input id="f_name" placeholder="收件人姓名"></label>
 <label>手機<input id="f_tel" inputmode="tel" placeholder="取貨通知用"></label>
 <label>取貨門市<input id="f_store" placeholder="7-ELEVEN 店名或店號"></label>
 <button class="btn" id="go">送出訂單到 LINE ›</button>
-<ul class="note"><li>按下後會開啟 LINE，訂單內容已自動填好，直接送出即可。</li><li>蘇蘇老師回覆付款方式（LINE Pay 轉帳）和運費後，付款並回覆「已付款＋姓名」。</li><li>確認付款後，會把仿做圖卡電子檔傳給你，並安排超商出貨。</li></ul>
+<ul class="note"><li>按下後會開啟 LINE，訂單內容已自動填好，直接送出即可。</li><li>蘇蘇老師回覆付款方式（LINE Pay 轉帳）後，付款並回覆「已付款＋姓名」。</li><li>確認付款後，會把仿做圖卡電子檔傳給你，並安排超商出貨。</li></ul>
 </section>
 </main>
 <footer>Kids Ready • 童手童腳 兒童資訊分享</footer>
 <script>
 var P={setN:599,setM:599,cube:299,bN:150,bM:150,tri:75,qc:75},NM={setN:'套組（數字底版）',setM:'套組（乘法底版）',cube:'加購 積木100個',bN:'加購 數字底版',bM:'加購 乘法底版',tri:'加購 直角等邊三角形10個',qc:'加購 1/4圓10個'},Q={};
 for(var k in P)Q[k]=0;
-function calc(){var n=Q.setN+Q.setM,t=Math.floor(n/2)*1100+(n%2)*599;for(var k in P)if(k!=='setN'&&k!=='setM')t+=Q[k]*P[k];return{n:n,t:t}}
-function render(){for(var k in Q)document.getElementById('q_'+k).textContent=Q[k];var c=calc();document.getElementById('total').textContent='NT$'+c.t.toLocaleString();document.getElementById('shipnote').textContent=c.n>=2?'已達 2 套，免運。':'滿 2 套免運；未滿 2 套的運費由蘇蘇老師在 LINE 回覆確認。'}
+function calc(){var n=Q.setN+Q.setM,t=Math.floor(n/2)*1100+(n%2)*599;for(var k in P)if(k!=='setN'&&k!=='setM')t+=Q[k]*P[k];var sh=(t&&n<2)?60:0;return{n:n,sub:t,sh:sh,t:t+sh}}
+function render(){for(var k in Q)document.getElementById('q_'+k).textContent=Q[k];var c=calc();document.getElementById('total').textContent='NT$'+c.t.toLocaleString();document.getElementById('shipnote').textContent=c.n>=2?'已達 2 套，免運。':(c.t?'商品 NT$'+c.sub.toLocaleString()+' ＋ 超商運費 NT$60':'超商運費 NT$60；滿 2 套免運。')}
 document.addEventListener('click',function(e){var b=e.target.closest('.qty button');if(!b)return;var k=b.dataset.k;Q[k]=Math.max(0,Math.min(20,Q[k]+(+b.dataset.d)));render()});
 document.getElementById('go').onclick=function(){var c=calc();if(!c.t){alert('請先選擇數量');return}
 var nm=document.getElementById('f_name').value.trim(),tel=document.getElementById('f_tel').value.trim(),st=document.getElementById('f_store').value.trim();
@@ -63,7 +63,7 @@ if(!nm||!tel||!st){alert('請填寫姓名、手機與取貨門市');return}
 var L=['【Usl 積木套組團購訂單】','姓名：'+nm,'手機：'+tel,'取貨門市：7-ELEVEN '+st,'','▌訂購內容'];
 for(var k in Q)if(Q[k])L.push(NM[k]+' × '+Q[k]);
 if(c.n>=2)L.push('優惠：套組每 2 套 NT$1,100，免運');
-L.push('合計：NT$'+c.t.toLocaleString()+(c.n>=2?'（免運）':'（運費另計）'),'','請回覆付款方式，謝謝！');
+L.push(c.n>=2?'運費：免運':'運費：NT$60（超商取貨）');L.push('合計：NT$'+c.t.toLocaleString(),'','請回覆付款方式，謝謝！');
 var txt=L.join('\n');try{navigator.clipboard.writeText(txt).catch(function(){})}catch(x){}
 var a=document.createElement('a');a.href='https://line.me/R/ti/p/%40hab9623i?text='+encodeURIComponent(txt);a.target='_blank';a.rel='noopener noreferrer';document.body.appendChild(a);a.click();document.body.removeChild(a)};
 render();
